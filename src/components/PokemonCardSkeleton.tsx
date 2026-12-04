@@ -41,16 +41,8 @@ export default function PokemonCardSkeleton() {
           justifyContent: "center",
         }}
       >
-        <Skeleton 
-          variant="rounded" 
-          width={50} 
-          height={24} 
-        />
-        <Skeleton 
-          variant="rounded" 
-          width={50} 
-          height={24} 
-        />
+        <Skeleton variant="rounded" width={50} height={24} />
+        <Skeleton variant="rounded" width={50} height={24} />
       </Stack>
     </Paper>
   );

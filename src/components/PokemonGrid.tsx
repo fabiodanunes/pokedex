@@ -10,7 +10,11 @@ interface PokemonGridProps {
   pokemonsPerPage: number;
 }
 
-export default function PokemonGrid({ pokemons, loading, pokemonsPerPage }: PokemonGridProps) {
+export default function PokemonGrid({
+  pokemons,
+  loading,
+  pokemonsPerPage,
+}: PokemonGridProps) {
   return (
     <Grid
       container
@@ -24,22 +28,25 @@ export default function PokemonGrid({ pokemons, loading, pokemonsPerPage }: Poke
         md: 12,
       }}
     >
-      {loading 
-        ? Array.from({ length: pokemonsPerPage }, (_: ChangeEvent<unknown>, i: number) => (
-        <Grid key={i}>
-          <PokemonCardSkeleton />
-        </Grid>
-        ))
+      {loading
+        ? Array.from(
+            { length: pokemonsPerPage },
+            (_: ChangeEvent<unknown>, i: number) => (
+              <Grid key={i}>
+                <PokemonCardSkeleton />
+              </Grid>
+            ),
+          )
         : pokemons.map((pokemon) => (
-        <Grid key={pokemon.id}>
-          <PokemonCard
-            image={pokemon.image}
-            name={pokemon.name}
-            id={pokemon.id}
-            types={pokemon.types}
-          />
-        </Grid>
-      ))}
+            <Grid key={pokemon.id}>
+              <PokemonCard
+                image={pokemon.image}
+                name={pokemon.name}
+                id={pokemon.id}
+                types={pokemon.types}
+              />
+            </Grid>
+          ))}
     </Grid>
   );
 }

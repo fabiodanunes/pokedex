@@ -47,9 +47,7 @@ export default function PokemonCard({ image, name, id, types }: Pokemon) {
             key={type}
             label={type}
             size="small"
-            sx={{
-              textTransform: "capitalize",
-            }}
+            sx={{ textTransform: "capitalize" }}
           />
         ))}
       </Stack>

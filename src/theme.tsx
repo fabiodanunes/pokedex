@@ -11,8 +11,8 @@ export const theme = createTheme({
     MuiGrid: {
       defaultProps: {
         size: {
-          xs: 2, 
-          sm: 4, 
+          xs: 2,
+          sm: 4,
           md: 4,
         },
       },

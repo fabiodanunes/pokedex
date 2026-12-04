@@ -10,9 +10,9 @@ import { theme } from "./theme";
 import Header from "./components/Header";
 import PokemonGrid from "./components/PokemonGrid";
 import type { GridContent } from "./interfaces/GridContent";
-import { getPokemonFromAPI } from "./api/PokemonAPI";
+import { getPokemonsFromAPI } from "./api/PokeAPI";
 
-const pokemonPerPage: number = 15;
+const POKEMON_PER_PAGE: number = 15;
 
 export default function App() {
   const [page, setPage] = useState<number>(1);
@@ -21,21 +21,23 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState<number>(0);
 
-  const startIndex: number = pokemonPerPage*(page - 1);
-  const lastPage: number = Math.ceil((gridContent?.totalPokemons ?? 0)/pokemonPerPage);
+  const startIndex: number = POKEMON_PER_PAGE * (page - 1);
+  const lastPage: number = Math.ceil(
+    (gridContent?.totalPokemons ?? 0) / POKEMON_PER_PAGE,
+  );
 
   useEffect(() => {
     let cancelled = false;
 
-    getPokemonFromAPI(pokemonPerPage, startIndex)
+    getPokemonsFromAPI(POKEMON_PER_PAGE, startIndex)
       .then((content) => {
-        if(!cancelled) setGridContent(content);
+        if (!cancelled) setGridContent(content);
       })
       .catch((err: Error) => {
-        if(!cancelled) setError(err.message);
+        if (!cancelled) setError(err.message);
       })
       .finally(() => {
-        if(!cancelled) setLoading(false);
+        if (!cancelled) setLoading(false);
       });
 
     return () => {
@@ -44,8 +46,8 @@ export default function App() {
   }, [startIndex, attempt]);
 
   const handlePageChange = (_: ChangeEvent<unknown>, newPage: number) => {
-    if(newPage === page) return;
-    
+    if (newPage === page) return;
+
     setLoading(true);
     setPage(newPage);
 
@@ -54,7 +56,7 @@ export default function App() {
       left: 0,
       behavior: "smooth",
     });
-  }
+  };
 
   const handleRetry = () => {
     setLoading(true);
@@ -64,16 +66,12 @@ export default function App() {
 
   let body;
 
-  if(error){
+  if (error) {
     body = (
       <Alert
         severity="error"
         action={
-          <Button
-            color="inherit"
-            size="small"
-            onClick={handleRetry}
-          >
+          <Button color="inherit" size="small" onClick={handleRetry}>
             Retry
           </Button>
         }
@@ -84,10 +82,10 @@ export default function App() {
   } else {
     body = (
       <>
-        <PokemonGrid 
-          pokemons={gridContent?.slicedPokedex ?? []} 
-          loading={loading} 
-          pokemonsPerPage={pokemonPerPage}
+        <PokemonGrid
+          pokemons={gridContent?.slicedPokedex ?? []}
+          loading={loading}
+          pokemonsPerPage={POKEMON_PER_PAGE}
         />
         <Pagination
           count={lastPage}
@@ -95,9 +93,9 @@ export default function App() {
           onChange={handlePageChange}
           showFirstButton
           showLastButton
-          sx={{ 
-            display: "flex", 
-            justifyContent: "center", 
+          sx={{
+            display: "flex",
+            justifyContent: "center",
             mt: 3,
           }}
         />
@@ -109,9 +107,7 @@ export default function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <Header />
-      <Container sx={{ p: 3 }}>
-        {body}
-      </Container>
+      <Container sx={{ p: 3 }}>{body}</Container>
     </ThemeProvider>
   );
 }
