@@ -17,6 +17,8 @@ export async function getPokemonFromAPI(limit: number, offset: number): Promise<
     const results: Pokemon[] = placeholderPokedex.slice(offset, offset + limit);
     const count: number = placeholderPokedex.length;
 
+    if(Math.random() < 0.5) throw new Error("a API acabou de te mandar um manguito :P");
+
     return {
         slicedPokedex: results,
         totalPokemons: count,

@@ -1,3 +1,4 @@
+import type { ChangeEvent } from "react";
 import Grid from "@mui/material/Grid";
 import PokemonCard from "./PokemonCard";
 import PokemonCardSkeleton from "./PokemonCardSkeleton";
@@ -24,7 +25,7 @@ export default function PokemonGrid({ pokemons, loading, pokemonsPerPage }: Poke
       }}
     >
       {loading 
-        ? Array.from({ length: pokemonsPerPage }, (_, i) => (
+        ? Array.from({ length: pokemonsPerPage }, (_: ChangeEvent<unknown>, i: number) => (
         <Grid key={i}>
           <PokemonCardSkeleton />
         </Grid>
