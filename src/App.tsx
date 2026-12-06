@@ -12,7 +12,7 @@ import PokemonGrid from "./components/PokemonGrid";
 import type { GridContent } from "./interfaces/GridContent";
 import { getPokemonsFromAPI } from "./api/PokeAPI";
 
-const POKEMON_PER_PAGE: number = 15;
+const POKEMONS_PER_PAGE: number = 15;
 
 export default function App() {
   const [page, setPage] = useState<number>(1);
@@ -21,15 +21,15 @@ export default function App() {
   const [error, setError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState<number>(0);
 
-  const startIndex: number = POKEMON_PER_PAGE * (page - 1);
+  const startIndex: number = POKEMONS_PER_PAGE * (page - 1);
   const lastPage: number = Math.ceil(
-    (gridContent?.totalPokemons ?? 0) / POKEMON_PER_PAGE,
+    (gridContent?.totalPokemons ?? 0) / POKEMONS_PER_PAGE,
   );
 
   useEffect(() => {
     let cancelled = false;
 
-    getPokemonsFromAPI(POKEMON_PER_PAGE, startIndex)
+    getPokemonsFromAPI(POKEMONS_PER_PAGE, startIndex)
       .then((content) => {
         if (!cancelled) setGridContent(content);
       })
@@ -85,7 +85,7 @@ export default function App() {
         <PokemonGrid
           pokemons={gridContent?.slicedPokedex ?? []}
           loading={loading}
-          pokemonsPerPage={POKEMON_PER_PAGE}
+          pokemonsPerPage={POKEMONS_PER_PAGE}
         />
         <Pagination
           count={lastPage}
