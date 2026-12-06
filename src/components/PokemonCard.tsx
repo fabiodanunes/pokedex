@@ -3,6 +3,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Stack from "@mui/material/Stack";
 import Chip from "@mui/material/Chip";
+import QuestionMarkIcon from "@mui/icons-material/QuestionMark";
 import type { Pokemon } from "../interfaces/Pokemon";
 
 const TYPE_COLORS: Record<string, string> = {
@@ -34,17 +35,24 @@ export default function PokemonCard({ image, name, id, types }: Pokemon) {
         textAlign: "center",
       }}
     >
-      <Box
-        component="img"
-        src={image}
-        alt={name}
-        loading="lazy"
-        sx={{
-          width: 120,
-          height: 120,
-          objectFit: "contain",
-        }}
-      />
+      {image !== null ? (
+        <Box
+          component="img"
+          src={image}
+          alt={name}
+          loading="lazy"
+          sx={{
+            width: 120,
+            height: 120,
+            objectFit: "contain",
+          }}
+        />
+      ) : (
+        <QuestionMarkIcon
+          titleAccess={`${name} has no image`}
+          sx={{ width: 120, height: 120 }}
+        />
+      )}
       <Typography
         variant="h6"
         component="h2"
@@ -63,19 +71,22 @@ export default function PokemonCard({ image, name, id, types }: Pokemon) {
           justifyContent: "center",
         }}
       >
-        {types.map((type) => (
-          <Chip
-            key={type}
-            label={type}
-            size="small"
-            sx={{
-              textTransform: "capitalize",
-              bgcolor: TYPE_COLORS[type] ?? "grey.700",
-              color: (theme) =>
-                theme.palette.getContrastText(TYPE_COLORS[type] ?? "#616161"),
-            }}
-          />
-        ))}
+        {types.map((type) => {
+          const bg = TYPE_COLORS[type] ?? "#616161";
+
+          return (
+            <Chip
+              key={type}
+              label={type}
+              size="small"
+              sx={{
+                textTransform: "capitalize",
+                bgcolor: bg,
+                color: (theme) => theme.palette.getContrastText(bg),
+              }}
+            />
+          );
+        })}
       </Stack>
     </Paper>
   );

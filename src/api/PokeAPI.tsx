@@ -48,7 +48,7 @@ export async function getPokemonsFromAPI(
   );
 
   const pokemons: Pokemon[] = details.map((detail) => ({
-    image: detail.sprites.front_default ?? "",
+    image: detail.sprites.front_default,
     name: detail.name,
     id: detail.id,
     types: detail.types.map((t) => t.type.name),

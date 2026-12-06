@@ -1,5 +1,5 @@
 export interface Pokemon {
-  image: string;
+  image: string | null;
   name: string;
   id: number;
   types: string[];
