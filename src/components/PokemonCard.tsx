@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import Paper from "@mui/material/Paper";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -29,65 +30,63 @@ const TYPE_COLORS: Record<string, string> = {
 
 export default function PokemonCard({ image, name, id, types }: Pokemon) {
   return (
-    <Paper
-      sx={{
-        p: 2,
-        textAlign: "center",
-      }}
+    <Link
+      to={`/pokemons/${id}`}
+      style={{ textDecoration: "none", color: "inherit" }}
     >
-      {image !== null ? (
-        <Box
-          component="img"
-          src={image}
-          alt={name}
-          loading="lazy"
+      <Paper sx={{ p: 2, textAlign: "center" }}>
+        {image !== null ? (
+          <Box
+            component="img"
+            src={image}
+            alt={name}
+            loading="lazy"
+            sx={{
+              width: 120,
+              height: 120,
+              objectFit: "contain",
+            }}
+          />
+        ) : (
+          <QuestionMarkIcon
+            titleAccess={`${name} has no image`}
+            sx={{ width: 120, height: 120 }}
+          />
+        )}
+        <Typography
+          variant="h6"
+          component="h2"
+          sx={{ textTransform: "capitalize" }}
+        >
+          {name}
+        </Typography>
+        <Typography>#{id}</Typography>
+        <Stack
+          direction="row"
+          spacing={1}
           sx={{
-            width: 120,
-            height: 120,
-            objectFit: "contain",
+            mt: 1,
+            justifyContent: "center",
           }}
-        />
-      ) : (
-        <QuestionMarkIcon
-          titleAccess={`${name} has no image`}
-          sx={{ width: 120, height: 120 }}
-        />
-      )}
-      <Typography
-        variant="h6"
-        component="h2"
-        sx={{
-          textTransform: "capitalize",
-        }}
-      >
-        {name}
-      </Typography>
-      <Typography>#{id}</Typography>
-      <Stack
-        direction="row"
-        spacing={1}
-        sx={{
-          mt: 1,
-          justifyContent: "center",
-        }}
-      >
-        {types.map((type) => {
-          const bg = TYPE_COLORS[type] ?? "#616161";
+        >
+          {types.map((type) => {
+            const bg = TYPE_COLORS[type] ?? "#616161";
 
-          return (
-            <Chip
-              key={type}
-              label={type}
-              size="small"
-              sx={{
-                textTransform: "capitalize",
-                bgcolor: bg,
-                color: (theme) => theme.palette.getContrastText(bg),
-              }}
-            />
-          );
-        })}
-      </Stack>
-    </Paper>
+            return (
+              <Chip
+                key={type}
+                label={type}
+                size="small"
+                sx={{
+                  textTransform: "capitalize",
+                  bgcolor: bg,
+                  color: (theme) => theme.palette.getContrastText(bg),
+                }}
+              />
+            );
+          })}
+        </Stack>
+      </Paper>
+    </Link>
   );
 }

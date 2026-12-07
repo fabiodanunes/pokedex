@@ -1,113 +1,35 @@
-import { useEffect, useState } from "react";
-import type { ChangeEvent } from "react";
+import { Routes, Route, Outlet } from "react-router";
 import { ThemeProvider } from "@mui/material/styles";
 import CssBaseline from "@mui/material/CssBaseline";
 import Container from "@mui/material/Container";
-import Pagination from "@mui/material/Pagination";
-import Alert from "@mui/material/Alert";
-import Button from "@mui/material/Button";
 import { theme } from "./theme";
 import Header from "./components/Header";
-import PokemonGrid from "./components/PokemonGrid";
-import type { GridContent } from "./interfaces/GridContent";
-import { getPokemonsFromAPI } from "./api/PokeAPI";
+import Home from "./pages/Home";
+import PokemonDetail from "./pages/PokemonDetail";
+import PokemonNotFound from "./pages/PokemonNotFound";
 
-const POKEMONS_PER_PAGE: number = 15;
+function Layout() {
+  return (
+    <>
+      <Header />
+      <Container sx={{ p: 3 }}>
+        <Outlet />
+      </Container>
+    </>
+  );
+}
 
 export default function App() {
-  const [page, setPage] = useState<number>(1);
-  const [gridContent, setGridContent] = useState<GridContent | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-  const [attempt, setAttempt] = useState<number>(0);
-
-  const startIndex: number = POKEMONS_PER_PAGE * (page - 1);
-  const lastPage: number = Math.ceil(
-    (gridContent?.totalPokemons ?? 0) / POKEMONS_PER_PAGE,
-  );
-
-  useEffect(() => {
-    let cancelled = false;
-
-    getPokemonsFromAPI(POKEMONS_PER_PAGE, startIndex)
-      .then((content) => {
-        if (!cancelled) setGridContent(content);
-      })
-      .catch((err: Error) => {
-        if (!cancelled) setError(err.message);
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [startIndex, attempt]);
-
-  const handlePageChange = (_: ChangeEvent<unknown>, newPage: number) => {
-    if (newPage === page) return;
-
-    setLoading(true);
-    setPage(newPage);
-
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: "smooth",
-    });
-  };
-
-  const handleRetry = () => {
-    setLoading(true);
-    setError(null);
-    setAttempt(attempt + 1);
-  };
-
-  let body;
-
-  if (error) {
-    body = (
-      <Alert
-        severity="error"
-        action={
-          <Button color="inherit" size="small" onClick={handleRetry}>
-            Retry
-          </Button>
-        }
-      >
-        {error}
-      </Alert>
-    );
-  } else {
-    body = (
-      <>
-        <PokemonGrid
-          pokemons={gridContent?.slicedPokedex ?? []}
-          loading={loading}
-          pokemonsPerPage={POKEMONS_PER_PAGE}
-        />
-        <Pagination
-          count={lastPage}
-          page={page}
-          onChange={handlePageChange}
-          showFirstButton
-          showLastButton
-          sx={{
-            display: "flex",
-            justifyContent: "center",
-            mt: 3,
-          }}
-        />
-      </>
-    );
-  }
-
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Header />
-      <Container sx={{ p: 3 }}>{body}</Container>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="pokemons/:id" element={<PokemonDetail />} />
+          <Route path="*" element={<PokemonNotFound />} />
+        </Route>
+      </Routes>
     </ThemeProvider>
   );
 }
