@@ -1,7 +1,6 @@
 import { useParams, useNavigate } from "react-router";
 import PokemonNotFound from "./PokemonNotFound";
-
-const MAX_POKEMON_ID: number = 1025;
+import { MAX_POKEMON_ID } from "../Constants";
 
 export default function PokemonDetail() {
   const { id } = useParams();

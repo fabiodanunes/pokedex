@@ -7,8 +7,7 @@ import Button from "@mui/material/Button";
 import PokemonGrid from "../components/PokemonGrid";
 import type { GridContent } from "../interfaces/GridContent";
 import { getPokemonsFromAPI } from "../PokeAPI";
-
-const POKEMONS_PER_PAGE: number = 15;
+import { POKEMONS_PER_PAGE } from "../Constants";
 
 export default function Home() {
   const [gridContent, setGridContent] = useState<GridContent | null>(null);

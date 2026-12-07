@@ -1,8 +1,6 @@
-import type { Pokemon } from "../interfaces/Pokemon";
-import type { GridContent } from "../interfaces/GridContent";
-
-const BASE_URL: string = "https://pokeapi.co/api/v2/pokemon/";
-const MAX_POKEMON_ID: number = 1025; // original 1025 pokemons without variants
+import type { Pokemon } from "./interfaces/Pokemon";
+import type { GridContent } from "./interfaces/GridContent";
+import { BASE_URL, MAX_POKEMON_ID } from "./Constants";
 
 interface APIResponse {
   count: number;
