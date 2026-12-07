@@ -1,6 +1,6 @@
 import { useParams, useNavigate } from "react-router";
 import PokemonNotFound from "./PokemonNotFound";
-import { MAX_POKEMON_ID } from "../Constants";
+import { MAX_POKEMON_ID, POKEMONS_PER_PAGE } from "../Constants";
 
 export default function PokemonDetail() {
   const { id } = useParams();
@@ -16,7 +16,13 @@ export default function PokemonDetail() {
 
   return (
     <>
-      <button onClick={() => navigate(-1)}>Back</button>
+      <button
+        onClick={() =>
+          navigate(`/?page=${Math.ceil(pokemonId / POKEMONS_PER_PAGE)}`)
+        }
+      >
+        Go Back
+      </button>
       <h1>Pokemon #{pokemonId}</h1>
     </>
   );

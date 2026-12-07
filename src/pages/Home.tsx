@@ -7,7 +7,7 @@ import Button from "@mui/material/Button";
 import PokemonGrid from "../components/PokemonGrid";
 import type { GridContent } from "../interfaces/GridContent";
 import { getPokemonsFromAPI } from "../PokeAPI";
-import { POKEMONS_PER_PAGE } from "../Constants";
+import { POKEMONS_PER_PAGE, MAX_POKEMON_ID } from "../Constants";
 
 export default function Home() {
   const [gridContent, setGridContent] = useState<GridContent | null>(null);
@@ -17,7 +17,12 @@ export default function Home() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const parsed = Number(searchParams.get("page"));
-  const page = Number.isInteger(parsed) && parsed >= 1 ? parsed : 1;
+  const page =
+    Number.isInteger(parsed) &&
+    parsed >= 1 &&
+    parsed <= Math.ceil(MAX_POKEMON_ID / POKEMONS_PER_PAGE)
+      ? parsed
+      : 1;
 
   const startIndex: number = POKEMONS_PER_PAGE * (page - 1);
   const lastPage: number = Math.ceil(
