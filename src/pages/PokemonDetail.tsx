@@ -1,10 +1,11 @@
-import { useParams, useNavigate } from "react-router";
+import { useParams, Link } from "react-router";
 import PokemonNotFound from "./PokemonNotFound";
 import { MAX_POKEMON_ID, POKEMONS_PER_PAGE } from "../Constants";
+import Button from "@mui/material/Button";
+import Typography from "@mui/material/Typography";
 
 export default function PokemonDetail() {
   const { id } = useParams();
-  const navigate = useNavigate();
 
   const pokemonId: number = Number(id);
   const isValid: boolean =
@@ -16,14 +17,17 @@ export default function PokemonDetail() {
 
   return (
     <>
-      <button
-        onClick={() =>
-          navigate(`/?page=${Math.ceil(pokemonId / POKEMONS_PER_PAGE)}`)
-        }
+      <Button
+        component={Link}
+        to={`/?page=${Math.ceil(pokemonId / POKEMONS_PER_PAGE)}`}
+        color="inherit"
+        size="small"
       >
         Go Back
-      </button>
-      <h1>Pokemon #{pokemonId}</h1>
+      </Button>
+      <Typography variant="h1" component="h1">
+        Pokemon #{pokemonId}
+      </Typography>
     </>
   );
 }

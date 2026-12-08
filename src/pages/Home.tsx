@@ -7,59 +7,59 @@ import Button from "@mui/material/Button";
 import PokemonGrid from "../components/PokemonGrid";
 import type { GridContent } from "../interfaces/GridContent";
 import { getPokemonsFromAPI } from "../PokeAPI";
-import { POKEMONS_PER_PAGE, MAX_POKEMON_ID } from "../Constants";
+import { POKEMONS_PER_PAGE, LAST_PAGE } from "../Constants";
+
+interface RequestResult {
+  key: string;
+  content?: GridContent;
+  error?: string;
+}
 
 export default function Home() {
-  const [gridContent, setGridContent] = useState<GridContent | null>(null);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  const [requestResult, setRequestResult] = useState<RequestResult | null>(
+    null,
+  );
   const [attempt, setAttempt] = useState<number>(0);
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const parsed = Number(searchParams.get("page"));
-  const page =
-    Number.isInteger(parsed) &&
-    parsed >= 1 &&
-    parsed <= Math.ceil(MAX_POKEMON_ID / POKEMONS_PER_PAGE)
-      ? parsed
-      : 1;
+  const parsed: number = Number(searchParams.get("page"));
+  const page: number =
+    Number.isInteger(parsed) && parsed >= 1 && parsed <= LAST_PAGE ? parsed : 1;
 
   const startIndex: number = POKEMONS_PER_PAGE * (page - 1);
-  const lastPage: number = Math.ceil(
-    (gridContent?.totalPokemons ?? 0) / POKEMONS_PER_PAGE,
-  );
+  const requestKey: string = `${startIndex}:${attempt}`;
 
   useEffect(() => {
-    let cancelled = false;
+    let cancelled: boolean = false;
 
     getPokemonsFromAPI(POKEMONS_PER_PAGE, startIndex)
       .then((content) => {
-        if (!cancelled) setGridContent(content);
+        if (!cancelled) setRequestResult({ key: requestKey, content });
       })
       .catch((err: Error) => {
-        if (!cancelled) setError(err.message);
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
+        if (!cancelled)
+          setRequestResult({ key: requestKey, error: err.message });
       });
 
     return () => {
       cancelled = true;
     };
-  }, [startIndex, attempt]);
+  }, [startIndex, requestKey]);
+
+  const isCurrentRequest = requestResult?.key === requestKey;
+  const loading = !isCurrentRequest;
+  const error = isCurrentRequest ? requestResult.error : null;
+  const gridContent = isCurrentRequest ? requestResult.content : null;
 
   const handlePageChange = (_: ChangeEvent<unknown>, newPage: number) => {
     if (newPage === page) return;
 
-    setLoading(true);
     setSearchParams({ page: String(newPage) });
     window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
   };
 
   const handleRetry = () => {
-    setLoading(true);
-    setError(null);
-    setAttempt(attempt + 1);
+    setAttempt((currentAttempt) => currentAttempt + 1);
   };
 
   return error ? (
@@ -81,7 +81,7 @@ export default function Home() {
         pokemonsPerPage={POKEMONS_PER_PAGE}
       />
       <Pagination
-        count={lastPage}
+        count={LAST_PAGE}
         page={page}
         onChange={handlePageChange}
         showFirstButton

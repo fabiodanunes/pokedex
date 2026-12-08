@@ -1,6 +1,7 @@
 export const POKEMONS_PER_PAGE: number = 15;
-export const BASE_URL: string = "https://pokeapi.co/api/v2/pokemon/";
 export const MAX_POKEMON_ID: number = 1025; // original 1025 pokemons without variants
+export const LAST_PAGE: number = Math.ceil(MAX_POKEMON_ID / POKEMONS_PER_PAGE);
+export const BASE_URL: string = "https://pokeapi.co/api/v2/pokemon/";
 export const TYPE_COLORS: Record<string, string> = {
   normal: "#A8A77A",
   fire: "#EE8130",

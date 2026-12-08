@@ -7,11 +7,9 @@ export default function NotFound() {
     <Alert
       severity="error"
       action={
-        <Link to={"/"} style={{ textDecoration: "none", color: "inherit" }}>
-          <Button color="inherit" size="small">
-            Back To Pokedex
-          </Button>
-        </Link>
+        <Button component={Link} to="/" color="inherit" size="small">
+          Back To Pokedex
+        </Button>
       }
     >
       Pokemon Not Found
